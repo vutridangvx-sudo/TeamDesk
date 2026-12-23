@@ -1,0 +1,66 @@
+{
+  "nghien-cuu": {
+    "label": "nghiên cứu",
+    "guide": "Trả lời thẳng câu hỏi trước, rồi đến bằng chứng. Phân biệt dữ kiện có nguồn với suy luận. Nêu điều chưa chắc.",
+    "min_words": 250,
+    "max_words": 2500,
+    "min_links": 3,
+    "headings": [
+      "Kết luận",
+      "Bằng chứng",
+      "Điều chưa chắc",
+      "Nguồn"
+    ],
+    "keywords": [
+      "nghiên cứu",
+      "tìm hiểu",
+      "so sánh",
+      "khảo sát",
+      "tra cứu",
+      "thị trường",
+      "nguồn"
+    ]
+  },
+  "truyen": {
+    "label": "viết truyện",
+    "guide": "Viết tiếng Việt tự nhiên. Tả bằng hành động và chi tiết, giữ ngôi kể nhất quán, mỗi nhân vật có giọng riêng. Chỉ trả về truyện, không bình luận về bài viết.",
+    "min_words": 600,
+    "max_words": 5000,
+    "banned": [
+      "là một AI",
+      "mô hình ngôn ngữ",
+      "dưới đây là chương",
+      "hy vọng bạn thích"
+    ],
+    "keywords": [
+      "truyện",
+      "chương",
+      "nhân vật",
+      "tiểu thuyết",
+      "cốt truyện"
+    ]
+  },
+  "kich-ban-video": {
+    "label": "kịch bản video",
+    "guide": "Mở đầu gây chú ý trong 5 giây. Lời thoại đọc lên tự nhiên. Mỗi cảnh có hình ảnh tương ứng. Số liệu chưa có nguồn thì ghi [cần kiểm chứng].",
+    "min_words": 200,
+    "max_words": 3000,
+    "headings": [
+      "Mở đầu",
+      "Lời thoại",
+      "Hình ảnh",
+      "Kết"
+    ],
+    "banned": [
+      "là một AI",
+      "mô hình ngôn ngữ"
+    ],
+    "keywords": [
+      "kịch bản",
+      "video",
+      "youtube",
+      "tiktok",
+      "lời thoại"
+    ]
+  }
+}

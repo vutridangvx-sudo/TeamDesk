@@ -1,0 +1,1 @@
+Bài học dùng chung. Phân biệt kiểm tra tĩnh với mô phỏng và vận hành trên thiết bị thật. Giữ bản gốc, lưu bằng chứng từng vòng, chỉ sửa phần lỗi. Với gói web, kiểm tra MIME và nội dung nhị phân thay vì chỉ tên tệp. Không coi PDF mô phỏng là xác nhận tính đúng của BOM. Giữ hạn mức, không đổi tài khoản khi gặp lỗi.

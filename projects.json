@@ -1,0 +1,10 @@
+{
+  "ai-orchestrator": {
+    "path": "D:/IAgent/ai-orchestrator",
+    "share": true,
+    "test": ["D:/IAgent/ai-orchestrator/.venv/Scripts/python.exe", "-X", "utf8", "-m", "unittest", "discover", "-s", "tests"],
+    "env": {"PYTHONPATH": "{work}"},
+    "fixes": 2,
+    "minutes": 30
+  }
+}

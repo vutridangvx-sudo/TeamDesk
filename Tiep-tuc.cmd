@@ -1,0 +1,9 @@
+@echo off
+setlocal
+pushd "%~dp0"
+python -X utf8 resume.py
+set "rc=%errorlevel%"
+popd
+if not defined TEAMDESK_NO_PAUSE pause
+exit /b %rc%
+

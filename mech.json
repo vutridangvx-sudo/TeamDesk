@@ -1,0 +1,8 @@
+{"goal":"MechLens web build: check ONLY the listed static package markers and minimum byte sizes. No runtime certification.","checks":[
+{"file":"index.html","min":1000,"has":["./main.js","./mobile-touch.js","./app.css"],"absent":["<!--@inline:"]},
+{"file":"manifest.webmanifest","has":["MechLens","./index.html"]},
+{"file":"app.css","min":10000},{"file":"main.js","min":500000},{"file":"mobile-touch.js","min":10000},
+{"file":"worker.js","min":100000,"absent":["@@BASE64:"]},
+{"file":"vendor/libredwg.wasm","min":100000,"wasm":true},
+{"file":"vendor/occt-import-js.wasm","min":100000,"wasm":true},
+{"file":"sw.js","has":["install","activate","fetch"]}]}

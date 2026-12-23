@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TeamDesk · Kế hoạch đội agent</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1b2733;--mute:#566573;--line:#d5dce3;--accent:#0b6e63;--new:#a34a00}
+@media(prefers-color-scheme:dark){:root{--bg:#101a26;--card:#1a2836;--ink:#e9eff5;--mute:#a3b2c0;--line:#33475a;--accent:#63dfca;--new:#ffb775}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Segoe UI",system-ui,sans-serif}
+main{max-width:920px;margin:0 auto;padding:40px 20px 64px}
+h1{font-size:30px;line-height:1.25;margin:0 0 8px}h2{font-size:21px;margin:40px 0 12px}h3{font-size:16px;margin:0}
+p{margin:0 0 12px}.lead,.mute{color:var(--mute)}
+.flow{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(3,1fr)}
+.flow li,.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.flow li.new{border:2px solid var(--new)}
+.flow small{display:block;color:var(--mute)}.flow .tag{color:var(--new);font-weight:600;font-size:13px}
+.table{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:560px}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}th{color:var(--mute);font-weight:600}
+pre{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow-x:auto;font:14px/1.55 Consolas,monospace;margin:0}
+.box+.box{margin-top:12px}.box ul,.plain{margin:8px 0 0;padding-left:20px}
+@media(max-width:700px){.flow{grid-template-columns:1fr}}
+</style></head><body><main>
+<h1>Biến các tài khoản AI trên máy thành một đội làm việc</h1>
+<p class="lead">Bạn đặt mục tiêu và duyệt kết quả. Đội agent chia việc, thực hiện, kiểm tra và bàn giao kèm bằng chứng. Lập ngày 23/12/2026.</p>
+
+<h2>Phần lớn các mảnh đã có</h2>
+<div class="table"><table>
+<tr><th>Vai trò</th><th>Đang có</th><th>Còn thiếu</th></tr>
+<tr><td>Mục tiêu</td><td><code>D:\IAgent\ai-brain</code></td><td>Hồ sơ, mục tiêu 90 ngày và danh sách dự án còn trống</td></tr>
+<tr><td>Chọn AI, hỏi đáp</td><td><code>D:\IAgent\ai-orchestrator</code></td><td>Lịch sử mới có lần chạy thử. Chưa tách bản làm việc, chưa chạy test dự án</td></tr>
+<tr><td>Thực hiện</td><td>Codex, Claude Code, Antigravity CLI</td><td>TeamDesk mới cho Codex sửa mã, theo từng phiên bạn ngồi cạnh</td></tr>
+<tr><td>Nghiệm thu</td><td><code>D:\TeamDesk</code></td><td>Người đánh giá chưa xem thay đổi, mỗi dự án chưa có lệnh test riêng</td></tr>
+<tr><td>Làm game</td><td><code>D:\VibeArcade-Studio</code></td><td>Giữ nguyên, là một dự án mà đội phục vụ</td></tr>
+</table></div>
+
+<h2>Sơ đồ một việc đi qua đội</h2>
+<ol class="flow">
+<li><h3>1. Mục tiêu</h3>Bạn chọn tối đa 3 mục tiêu.<small>ai-brain</small></li>
+<li class="new"><h3>2. Hàng việc</h3>Mục tiêu thành việc nhỏ, có tiêu chí. Bạn duyệt.<small class="tag">Xây mới</small></li>
+<li class="new"><h3>3. Thực hiện</h3>Một agent làm trên nhánh riêng, không đụng bản chính.<small class="tag">Xây mới</small></li>
+<li class="new"><h3>4. Kiểm thử</h3>Chạy lệnh test của chính dự án.<small class="tag">Xây mới</small></li>
+<li><h3>5. Đánh giá</h3>AI khác xem diff và kết quả test. Chưa đạt thì về bước 3, tối đa 2 lần.<small>Nâng cấp TeamDesk</small></li>
+<li><h3>6. Bàn giao</h3>Bạn xem báo cáo và quyết định gộp hay bỏ nhánh.<small>Bài học ghi lại vào TeamDesk và ai-brain</small></li>
+</ol>
+
+<h2>Một dự án chung</h2>
+<p>TeamDesk là nơi duy nhất để mở, giao việc và xem kết quả. Gộp phần điều hành, còn sản phẩm giữ kho riêng.</p>
+<pre>D:\TeamDesk
+├─ brain\      mục tiêu, bàn giao       từ ai-brain
+├─ agents\     kết nối và chọn AI       từ ai-orchestrator
+├─ discuss\    thảo luận theo vòng      từ AI-Team-Studio
+├─ work\       hàng việc, nhánh làm     xây mới
+├─ gate\       kiểm thử, nghiệm thu     từ TeamDesk
+└─ projects.json   dự án được phép, lệnh test, quyền
+
+Giữ riêng: Fitly, VibeArcade-Studio, VietTruyenAI, vndub...</pre>
+<ul class="plain">
+<li>Chép vào, chạy lại test, dùng ổn rồi mới lưu trữ bản cũ. Không xóa bản cũ khi chưa có đồng ý.</li>
+<li>Chỉ gộp phần giai đoạn hiện tại cần. Các đường dẫn đang trỏ tới <code>D:\IAgent\ai-brain</code> phải sửa cùng lúc.</li>
+<li>Nội dung brain là riêng tư, không tự gửi kèm mọi việc.</li>
+</ul>
+
+<h2>Thảo luận theo vòng</h2>
+<p>Mặc định không họp. Chỉ mở khi gặp một trong bốn tình huống: yêu cầu có nhiều hướng làm, người làm và người đánh giá bất đồng, sửa hai lần vẫn hỏng, hoặc bạn yêu cầu.</p>
+<ol class="flow">
+<li><h3>Vòng 1 · Độc lập</h3>Mỗi AI nêu phương án khi chưa thấy ý kiến của nhau.<small>3 lượt gọi</small></li>
+<li><h3>Vòng 2 · Phản biện</h3>Mỗi AI đọc hai ý kia, chỉ ra lỗi, giữ hoặc đổi ý và nêu lý do.<small>3 lượt gọi</small></li>
+<li><h3>Chốt</h3>Một chủ tọa ghi quyết định, bất đồng còn lại và phép thử để kiểm chứng.<small>1 lượt gọi, đổi chủ tọa theo từng cuộc</small></li>
+</ol>
+<ul class="plain">
+<li>Tối đa 7 lượt gọi. Nếu cả ba đồng ý từ vòng 1 thì bỏ vòng 2.</li>
+<li>Bất đồng nào chạy thử được thì chạy thử, không bỏ phiếu. Kết quả test thắng số đông.</li>
+<li>Vẫn bế tắc thì dừng và đưa bạn tối đa 3 lựa chọn.</li>
+<li>Thiếu một AI thì họp với hai và ghi rõ. Chỉ còn một thì không gọi là thảo luận.</li>
+<li>Lưu biên bản đầy đủ. Bước thực hiện chỉ nhận phần kết luận.</li>
+</ul>
+
+<h2>Phân vai ban đầu</h2>
+<div class="table"><table>
+<tr><th>Thành viên</th><th>Việc chính</th><th>Quyền</th></tr>
+<tr><td>Codex</td><td>Sửa mã</td><td>Chỉ ghi trong nhánh làm việc, qua sandbox</td></tr>
+<tr><td>Claude Code</td><td>Đánh giá diff. Từ giai đoạn 2 có thể đổi vai với Codex</td><td>Giai đoạn 1 chỉ đọc</td></tr>
+<tr><td>Antigravity</td><td>Chia mục tiêu thành việc</td><td>Không ghi tệp</td></tr>
+<tr><td>Gemini / ChatGPT web</td><td>Nghiên cứu khi cần</td><td>Tùy chọn. Hỏng thì bỏ qua, không chặn cả việc</td></tr>
+<tr><td>Bạn</td><td>Chọn mục tiêu, duyệt việc, gộp kết quả</td><td>Quyết định cuối</td></tr>
+</table></div>
+
+<h2>Mẫu thử</h2>
+<p class="mute">Dữ liệu minh họa, chưa phải kết quả chạy thật.</p>
+<pre>GIAO VIỆC
+Dự án     ai-orchestrator
+Yêu cầu   Báo lỗi dễ hiểu khi tên workflow sai
+Đạt khi   Có test cho tên sai, toàn bộ test cũ vẫn đạt
+Giới hạn  2 lần sửa, 30 phút
+
+BÁO CÁO
+Trạng thái  CHỜ BẠN DUYỆT
+Nhánh       agent/bao-loi-workflow
+Thay đổi    2 tệp
+Test        7/7 đạt (nhật ký đính kèm)
+Đánh giá    Claude: đạt, 1 góp ý không bắt buộc
+Lượt gọi    Codex 1, Claude 1</pre>
+
+<h2>Lộ trình và tiêu chí nghiệm thu</h2>
+<div class="box"><h3>Giai đoạn 1 · Một việc, một dự án</h3><ul>
+<li>Từ một yêu cầu, đội tạo được nhánh có thay đổi, nhật ký test và đánh giá.</li>
+<li>Bản chính của dự án không đổi. Không tự gộp, không tự đẩy lên mạng.</li>
+<li>Test hỏng, AI lỗi, hết lượt hoặc quá giờ đều dừng ở BLOCK, có lý do.</li>
+<li>Thử trên <code>ai-orchestrator</code>: nhỏ, đã có Git sạch và test giả lập.</li>
+<li>Thảo luận chạy được bằng lệnh riêng. Có test giả lập cho đồng thuận sớm, bất đồng, thiếu AI và hết lượt.</li></ul></div>
+<div class="box"><h3>Giai đoạn 2 · Nhiều việc</h3><ul>
+<li>Hàng việc chạy tối đa 2 việc cùng lúc, mỗi dự án một việc.</li>
+<li>Tắt máy giữa chừng rồi chạy lại không làm trùng việc.</li>
+<li>Có báo cáo tổng và số lượt gọi theo từng AI.</li>
+<li>Gộp phần chọn AI từ <code>ai-orchestrator</code>. Tự mở thảo luận khi bất đồng hoặc sửa hai lần vẫn hỏng.</li></ul></div>
+<div class="box"><h3>Giai đoạn 3 · Từ mục tiêu đến việc</h3><ul>
+<li>Gộp <code>ai-brain</code>, đọc mục tiêu và đề xuất tối đa 5 việc cho mỗi mục tiêu.</li>
+<li>Không việc nào chạy trước khi bạn duyệt.</li></ul></div>
+<div class="box"><h3>Giai đoạn 4 · Việc không phải mã</h3><ul>
+<li>Thêm nghiên cứu, truyện, video, mỗi loại có tiêu chí nghiệm thu riêng.</li>
+<li>Chỉ mở khi ba giai đoạn trước đã tiết kiệm thời gian thật cho bạn.</li></ul></div>
+
+<h2>Kết quả đối chiếu ngày 23/12/2026</h2>
+<p>69 unit test và test_team.py đạt. "Đạt, bằng test" nghĩa là chỉ mới chứng minh bằng test tự động, chưa qua một lần chạy thật trong phiên đối chiếu.</p>
+<div class="table"><table>
+<tr><th>GĐ</th><th>Tiêu chí</th><th>Kết quả</th><th>Bằng chứng</th></tr>
+<tr><td>1</td><td>Tạo nhánh có thay đổi, nhật ký test và đánh giá</td><td><b>Đạt</b></td><td>Việc 1 và 5 chạy thật trên ai-orchestrator: runs/viec-1-1-4557e1, runs/viec-5-1-e3afba. Việc 5 được chạy lại độc lập trong bản sao: 7/7 test, đường dẫn có dấu và khoảng trắng vẫn đúng.</td></tr>
+<tr><td>1</td><td>Bản chính không đổi, không tự gộp, không đẩy lên mạng</td><td><b>Đạt</b></td><td>master vẫn ở d33eac3, git status sạch, kho không có remote.</td></tr>
+<tr><td>1</td><td>Test hỏng, AI lỗi, hết lượt, quá giờ đều BLOCK có lý do</td><td><b>Đạt, bằng test</b></td><td>test_squad. Hết lượt đã gặp thật: runs/viec-20261223-062219-06fde5 và lần chạy đầu của việc 2.</td></tr>
+<tr><td>1</td><td>Thử trên ai-orchestrator</td><td><b>Đạt</b></td><td>Việc 1 và 5.</td></tr>
+<tr><td>1</td><td>Thảo luận bằng lệnh riêng, có test giả lập bốn tình huống</td><td><b>Đạt</b></td><td>runs/hop-20261223-062220-2a1c78: 3 AI, 4 lượt gọi. test_discuss 8 test.</td></tr>
+<tr><td>2</td><td>Tối đa 2 việc cùng lúc, mỗi dự án một việc</td><td><b>Đạt</b></td><td>Chạy thật song song việc 2 với 3, rồi 5 với 4. test_desk thử 10 việc và ràng buộc SQLite.</td></tr>
+<tr><td>2</td><td>Tắt giữa chừng rồi chạy lại không làm trùng</td><td><b>Đạt, bằng test</b></td><td>test_desk giết tiến trình thật rồi chạy tiếp. CHƯA thử tắt nguồn máy.</td></tr>
+<tr><td>2</td><td>Báo cáo tổng và số lượt gọi theo từng AI</td><td><b>Đạt</b></td><td>runs/BAO-CAO-DOI.html. Đã sửa lỗi sót lượt gọi của thảo luận và lần chạy trước. Con số hiện tại còn thiếu 5 lượt thảo luận của việc 2, vì chạy trước khi sửa.</td></tr>
+<tr><td>2</td><td>Gộp cách chọn AI từ ai-orchestrator</td><td><b>Đạt</b></td><td>desk.route chọn loại việc theo từ khóa, đã tự nhận ra loại của việc 3. Chỉ lấy phần này, không gộp phần web và desktop.</td></tr>
+<tr><td>2</td><td>Tự mở thảo luận khi bất đồng hoặc hết lượt sửa</td><td><b>Đạt</b></td><td>Việc 2 hết 3 lượt thì Codex và Claude tự thảo luận: runs/viec-2-1-7cc398-hop.</td></tr>
+<tr><td>3</td><td>Đọc mục tiêu, đề xuất tối đa 5 việc mỗi mục tiêu</td><td><b>Đạt, bằng test</b></td><td>test_desk. Phiên trước ghi nhận AI thật đề xuất 4 việc từ mục tiêu mẫu, phiên này không chạy lại. Chưa có đề xuất từ mục tiêu thật của bạn.</td></tr>
+<tr><td>3</td><td>Không việc nào chạy trước khi bạn duyệt</td><td><b>Đạt, bằng test</b></td><td>test_proposals_wait_for_approval.</td></tr>
+<tr><td>4</td><td>Nghiên cứu có tiêu chí riêng</td><td><b>Đạt</b></td><td>Việc 2: bị chặn 3 lần, sửa công cụ, làm tiếp từ bản cũ rồi đạt. Đã đối chiếu các ý chính với tài liệu Git, bốn trang nguồn và kho thử.</td></tr>
+<tr><td>4</td><td>Truyện có tiêu chí riêng</td><td><b>Đạt</b></td><td>Việc 6: bản 912 từ bị chặn, bản 749 từ đạt mức 650 đến 800. Việc 3 đọc ổn nhưng dài 1.208 từ, quá 8 từ so với yêu cầu, lọt qua trước khi sửa công cụ.</td></tr>
+<tr><td>4</td><td>Video có tiêu chí riêng</td><td><b>Đạt</b></td><td>Việc 4: Codex chặn một chỗ sai khoa học, bản 2 đạt. Kết quả là kịch bản, chưa phải video.</td></tr>
+<tr><td>4</td><td>Chỉ mở khi ba giai đoạn trước đã tiết kiệm thời gian thật</td><td><b>CHƯA XÁC MINH</b></td><td>Chưa có việc nào được bạn quyết định, nên chưa có tỉ lệ nhận hay phút duyệt. Giai đoạn 4 được mở sớm theo yêu cầu tự làm hết các giai đoạn.</td></tr>
+</table></div>
+<p class="mute">Hai nhánh của việc 1 và 5 xung đột ở một dòng import trong tests/test_smoke.py. Giữ cả hai dòng thì 8/8 test đạt trong bản sao thử.</p>
+
+<h2>Ranh giới</h2>
+<ul class="plain">
+<li>Mỗi dịch vụ dùng tài khoản bạn đã đăng nhập. Không xoay tài khoản để né hạn mức.</li>
+<li>Đánh giá theo diff nghĩa là mã được gửi tới nhà cung cấp AI. Chỉ bật cho dự án bạn cho phép, và chặn tệp chứa bí mật.</li>
+<li>Agent không được mua, đăng bài, gửi tin, xóa dữ liệu hoặc phát hành khi bạn chưa duyệt.</li>
+<li>Dự án chưa có Git hoặc chưa có test phải bổ sung trước khi giao việc sửa mã.</li>
+</ul>
+
+<h2>Khi nào nên dừng hoặc đổi hướng</h2>
+<p>Sau 10 việc thật, nếu dưới 6 việc được bạn gộp hoặc thời gian duyệt lâu hơn tự làm, dừng mở rộng và sửa cách giao việc. Theo dõi ba số: tỉ lệ được gộp, phút duyệt mỗi việc, lượt gọi mỗi việc.</p>
+</main></body></html>

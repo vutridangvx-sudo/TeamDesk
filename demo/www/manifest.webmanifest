@@ -1,0 +1,19 @@
+{
+  "name": "MechLens • Bàn đọc bản vẽ & Phiếu cây",
+  "short_name": "MechLens",
+  "description": "Đọc bản vẽ cơ khí DWG/DXF/3D offline trên điện thoại, đo cảm ứng, trích BOM và xuất Phiếu nhận dạng cây PDF.",
+  "lang": "vi",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#102b3c",
+  "theme_color": "#102b3c",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

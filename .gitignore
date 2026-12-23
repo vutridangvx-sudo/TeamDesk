@@ -1,0 +1,9 @@
+runs/
+work/
+__pycache__/
+node_modules/
+
+.venv-brave/
+accounts.local.json
+memory/
+brain/

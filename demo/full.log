@@ -1,0 +1,13 @@
+[Mobile 1/4] App-Shell Layout (390x844): {"isMobileClass":true,"isNoDirClass":true,"scrollWidth":390,"innerWidth":390,"stageHeight":574.484375,"bottomNavVisible":true,"floatZoomVisible":true,"autoLabel":"ZIP / Tệp → PDF"}
+[Mobile 2/4] Đo cảm ứng Ngắm-rồi-thả: {"afterA":"Đã chốt mốc A (Thành / cạnh) · Đưa chuột tới thành, cạnh hoặc lỗ thứ hai rồi bấm mốc B (Chuột phải / Ctrl+Z hủy mốc A)","afterB":"⊥ Thành – thành 60 mm · ΔX 0 · ΔY 60","chips":1}
+node:internal/process/promises:324
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+page.waitForFunction: Timeout 180000ms exceeded.
+    at D:\cad\TeamDesk\demo\tests\mobile.cjs:195:15 {
+  log: [],
+  name: 'TimeoutError'
+}
+
+Node.js v26.13.1
